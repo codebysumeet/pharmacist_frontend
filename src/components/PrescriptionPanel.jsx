@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Play, Check, ShoppingBag, Receipt, Sparkles, FileText, AlertTriangle, AlertCircle, CheckCircle } from 'lucide-react';
+import { Play, Check, ShoppingBag, Receipt, Sparkles, FileText, AlertTriangle, AlertCircle, CheckCircle, Activity } from 'lucide-react';
 
 export default function PrescriptionPanel({ rx, inventory, onUpdateStatus, onGenerateBill, billLoading }) {
   const steps = ['Prescribed', 'Preparing', 'Dispensed', 'Completed'];

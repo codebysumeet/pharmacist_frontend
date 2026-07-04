@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Printer, Sparkles, AlertCircle } from 'lucide-react';
+import { X, Printer, Sparkles, AlertCircle, FileText } from 'lucide-react';
 
 export default function InvoiceModal({ isOpen, onClose, bill }) {
   if (!isOpen || !bill) return null;
@@ -103,6 +103,18 @@ export default function InvoiceModal({ isOpen, onClose, bill }) {
 
         {/* Invoice Footer Actions */}
         <div className="invoice-footer">
+          {bill.pdfUrl && (
+            <a 
+              href={bill.pdfUrl} 
+              target="_blank" 
+              rel="noreferrer" 
+              className="btn btn-ai"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+            >
+              <FileText size={16} />
+              View PDF
+            </a>
+          )}
           <button className="btn" style={{ backgroundColor: 'var(--bg-input)', border: '1px solid var(--border-light)', color: 'var(--text-main)' }} onClick={onClose}>
             Close
           </button>
