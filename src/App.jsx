@@ -354,18 +354,6 @@ export default function App() {
             </button>
             {isThemeDropdownOpen && (
               <div className="theme-dropdown-menu">
-                <button className={`theme-dropdown-item ${theme === 'cyberpunk' ? 'active' : ''}`} onClick={() => { setTheme('cyberpunk'); setIsThemeDropdownOpen(false); }}>
-                  <span className="theme-color-dot cyberpunk"></span>
-                  <span>🌌 Cyberpunk Neon</span>
-                </button>
-                <button className={`theme-dropdown-item ${theme === 'forest' ? 'active' : ''}`} onClick={() => { setTheme('forest'); setIsThemeDropdownOpen(false); }}>
-                  <span className="theme-color-dot forest"></span>
-                  <span>🌿 Forest Emerald</span>
-                </button>
-                <button className={`theme-dropdown-item ${theme === 'amethyst' ? 'active' : ''}`} onClick={() => { setTheme('amethyst'); setIsThemeDropdownOpen(false); }}>
-                  <span className="theme-color-dot amethyst"></span>
-                  <span>🔮 Royal Amethyst</span>
-                </button>
                 <button className={`theme-dropdown-item ${theme === 'light' ? 'active' : ''}`} onClick={() => { setTheme('light'); setIsThemeDropdownOpen(false); }}>
                   <span className="theme-color-dot light"></span>
                   <span>☀️ Clinical Light</span>
