@@ -124,21 +124,7 @@ export default function ManualPrescriptionModal({ isOpen, onClose, onSubmit }) {
                 required
               />
             </div>
-            <div className="form-group">
-              <label className="form-label">
-                <User size={13} style={{ display: 'inline', marginRight: '5px', verticalAlign: 'middle' }} />
-                Age <span style={{ color: 'var(--color-danger)' }}>*</span>
-              </label>
-              <input
-                id="manual-patient-Age"
-                type="number"
-                className="form-input"
-                placeholder="e.g. 20"
-                value={Age}
-                onChange={e => Age(e.target.value)}
-                required
-              />
-            </div>
+            
             <div className="form-group">
               <label className="form-label">Patient ID <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(optional)</span></label>
               <input
@@ -153,13 +139,13 @@ export default function ManualPrescriptionModal({ isOpen, onClose, onSubmit }) {
             <div className="form-group">
               <label className="form-label">
                 <Calendar size={13} style={{ display: 'inline', marginRight: '5px', verticalAlign: 'middle' }} />
-                Patient Age <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(optional)</span>
+                Patient Age <span style={{ color: 'var(--color-danger)', fontWeight: 400 }}>*</span>
               </label>
               <input
                 id="manual-patient-age"
                 type="number"
                 className="form-input"
-                placeholder="e.g. 35"
+                placeholder="Enter the patient age"
                 value={patientAge}
                 min="0"
                 max="130"
