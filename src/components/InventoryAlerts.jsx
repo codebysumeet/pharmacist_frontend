@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Search, PlusCircle, Sparkles, RefreshCw, AlertTriangle, CheckCircle, Package } from 'lucide-react';
 
-export default function InventoryAlerts({ inventory, onRestock }) {
+export default function InventoryAlerts({ inventory, onRestock, onAddMedicine }) {
   const [search, setSearch] = useState('');
   const [restockAmount, setRestockAmount] = useState({});
 
@@ -37,15 +37,27 @@ export default function InventoryAlerts({ inventory, onRestock }) {
         </div>
 
         {/* Search */}
-        <div className="search-wrapper" style={{ width: '300px' }}>
-          <Search className="search-icon" />
-          <input
-            type="text"
-            className="search-input"
-            placeholder="Search stock catalog..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+          <div className="search-wrapper" style={{ width: '260px' }}>
+            <Search className="search-icon" />
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Search stock catalog..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <button
+            id="inventory-add-medicine-btn"
+            className="btn btn-primary"
+            style={{ whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '6px' }}
+            onClick={onAddMedicine}
+            title="Add a new medicine to inventory"
+          >
+            <PlusCircle size={16} />
+            Add Medicine
+          </button>
         </div>
       </div>
 

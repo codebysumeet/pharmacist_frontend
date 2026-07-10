@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Search, Pill, Activity } from 'lucide-react';
+import { Search, Pill, PlusCircle } from 'lucide-react';
 
-export default function Sidebar({ prescriptions, activeRxId, onSelectRx, inventory }) {
+export default function Sidebar({ prescriptions, activeRxId, onSelectRx, inventory, onAddManual }) {
   const [searchTerm, setSearchTerm] = useState('');
 
   // Helper: check if a prescription contains low/critical stock items
@@ -51,6 +51,17 @@ export default function Sidebar({ prescriptions, activeRxId, onSelectRx, invento
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
+
+        {/* Manual Add Prescription Button */}
+        <button
+          id="sidebar-add-prescription-btn"
+          className="sidebar-add-btn"
+          onClick={onAddManual}
+          title="Manually add a new prescription"
+        >
+          <PlusCircle size={15} />
+          New Prescription
+        </button>
       </div>
 
       <div className="prescription-list-container">

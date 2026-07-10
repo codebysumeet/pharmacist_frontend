@@ -6,6 +6,8 @@ import PrescriptionPanel from './components/PrescriptionPanel';
 import InventoryAlerts from './components/InventoryAlerts';
 import InvoiceModal from './components/InvoiceModal';
 import DoctorSimulator from './components/DoctorSimulator';
+import ManualPrescriptionModal from './components/ManualPrescriptionModal';
+import ManualInventoryModal from './components/ManualInventoryModal';
 
 export default function App() {
   const [prescriptions, setPrescriptions] = useState([]);
@@ -18,6 +20,10 @@ export default function App() {
   const [bill, setBill] = useState(null);
   const [isBillOpen, setIsBillOpen] = useState(false);
   const [billLoading, setBillLoading] = useState(false);
+
+  // Manual Add Modal States
+  const [isManualRxOpen, setIsManualRxOpen] = useState(false);
+  const [isManualInvOpen, setIsManualInvOpen] = useState(false);
   
   // Toast notifications
   const [toast, setToast] = useState({ show: false, title: '', desc: '' });
@@ -319,6 +325,7 @@ export default function App() {
         activeRxId={activeRxId}
         onSelectRx={setActiveRxId}
         inventory={inventory}
+        onAddManual={() => setIsManualRxOpen(true)}
       />
 
       {/* Main Panel View */}
@@ -386,6 +393,7 @@ export default function App() {
           <InventoryAlerts
             inventory={inventory}
             onRestock={handleRestock}
+            onAddMedicine={() => setIsManualInvOpen(true)}
           />
         )}
       </div>
@@ -418,6 +426,34 @@ export default function App() {
           setBill(null);
         }}
         bill={bill}
+      />
+
+      {/* Manual Prescription Add Modal */}
+      <ManualPrescriptionModal
+        isOpen={isManualRxOpen}
+        onClose={() => setIsManualRxOpen(false)}
+        onSubmit={(newRx) => {
+          setPrescriptions(prev => [newRx, ...prev]);
+          setActiveRxId(newRx.prescriptionId);
+          setActiveTab('dashboard');
+          showToastNotification('Prescription Added!', `${newRx.patientName} — ${newRx.prescriptionId}`);
+          playSound('new_prescription');
+        }}
+      />
+
+      {/* Manual Inventory Add Modal */}
+      <ManualInventoryModal
+        isOpen={isManualInvOpen}
+        onClose={() => setIsManualInvOpen(false)}
+        onSubmit={(newItem) => {
+          setInventory(prev => {
+            const exists = prev.find(i => i.name === newItem.name);
+            if (exists) return prev.map(i => i.name === newItem.name ? newItem : i);
+            return [...prev, newItem];
+          });
+          showToastNotification('Medicine Added!', `${newItem.name} is now in inventory.`);
+          playSound('status_updated');
+        }}
       />
     </div>
   );
