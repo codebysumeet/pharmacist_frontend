@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { X, Plus, Trash2, Send, FileText, User, Stethoscope } from 'lucide-react';
+import { X, Plus, Trash2, Send, FileText, User, Stethoscope, Calendar } from 'lucide-react';
 
 export default function ManualPrescriptionModal({ isOpen, onClose, onSubmit }) {
   const [patientName, setPatientName] = useState('');
   const [patientId, setPatientId] = useState('');
+  const [patientAge, setPatientAge] = useState('');
   const [doctorName, setDoctorName] = useState('');
   const [doctorId, setDoctorId] = useState('');
   const [medicines, setMedicines] = useState([{ name: '', qty: 1, dosage: '' }]);
@@ -45,6 +46,7 @@ export default function ManualPrescriptionModal({ isOpen, onClose, onSubmit }) {
       };
 
       if (patientId.trim()) payload.patientId = patientId.trim();
+      if (patientAge) payload.patientAge = Number(patientAge);
       if (doctorId.trim()) payload.doctorId = doctorId.trim();
 
       const response = await fetch('/api/prescriptions', {
@@ -71,6 +73,7 @@ export default function ManualPrescriptionModal({ isOpen, onClose, onSubmit }) {
   const handleClose = () => {
     setPatientName('');
     setPatientId('');
+    setPatientAge('');
     setDoctorName('');
     setDoctorId('');
     setMedicines([{ name: '', qty: 1, dosage: '' }]);
@@ -122,6 +125,21 @@ export default function ManualPrescriptionModal({ isOpen, onClose, onSubmit }) {
               />
             </div>
             <div className="form-group">
+              <label className="form-label">
+                <User size={13} style={{ display: 'inline', marginRight: '5px', verticalAlign: 'middle' }} />
+                Age <span style={{ color: 'var(--color-danger)' }}>*</span>
+              </label>
+              <input
+                id="manual-patient-Age"
+                type="number"
+                className="form-input"
+                placeholder="e.g. 20"
+                value={Age}
+                onChange={e => Age(e.target.value)}
+                required
+              />
+            </div>
+            <div className="form-group">
               <label className="form-label">Patient ID <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(optional)</span></label>
               <input
                 id="manual-patient-id"
@@ -130,6 +148,22 @@ export default function ManualPrescriptionModal({ isOpen, onClose, onSubmit }) {
                 placeholder="Auto-generated if blank"
                 value={patientId}
                 onChange={e => setPatientId(e.target.value)}
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label">
+                <Calendar size={13} style={{ display: 'inline', marginRight: '5px', verticalAlign: 'middle' }} />
+                Patient Age <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(optional)</span>
+              </label>
+              <input
+                id="manual-patient-age"
+                type="number"
+                className="form-input"
+                placeholder="e.g. 35"
+                value={patientAge}
+                min="0"
+                max="130"
+                onChange={e => setPatientAge(e.target.value)}
               />
             </div>
             <div className="form-group">
